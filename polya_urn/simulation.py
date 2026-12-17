@@ -99,6 +99,10 @@ def simulation(kills_between_clusterings):
     )
     print(f"logZ = {rti.logZ_bar} ± {rti.logZ2_bar - 2 * rti.logZ_bar}")
 
+    print(
+        f"paper logZ = {2 * rti.logZ_bar - rti.logZ2_bar / 2} ± {np.sqrt(rti.var_logZ)}"
+    )
+
     assert np.isclose(rti.logZ, logsumexp(rti.logZ_p))
     fig.tight_layout()
     return fig, ax

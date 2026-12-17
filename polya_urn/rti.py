@@ -45,6 +45,10 @@ class RTI:
         return np.sqrt(np.exp(self.logZ2_bar) - np.exp(self.logZ_bar * 2))
 
     @property
+    def var_logZ(self):
+        return self.logZ2_bar - 2 * self.logZ_bar
+
+    @property
     def ns(self):
         return np.array(
             [sum([q == r for r in self.cluster]) for q in np.unique(self.cluster)]
